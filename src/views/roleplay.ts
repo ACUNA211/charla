@@ -16,7 +16,7 @@ export function renderRolePlay(profile: Profile, difficulty: Difficulty, prompt:
     mode: 'role_play',
     skill: 'interaction',
     intro,
-    promptId: prompt.id,
+    promptId: prompt.id || undefined,
     rule: ROLE_PLAY_RULE,
   });
 }
