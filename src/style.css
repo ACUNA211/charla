@@ -128,3 +128,14 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+
+/* prompts library (#4) */
+.prompt-actions { margin: 8px 0 12px; }
+.prompt-list { display: grid; gap: 12px; margin-top: 12px; }
+.prompt-head { display: flex; align-items: center; gap: 6px; }
+.prompt-head h3 { margin: 0; flex: 1; font-size: 1.05rem; }
+.prompt-mode { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+.prompt-tags { margin: 0; font-size: 0.85rem; }
+.prompt-buttons { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.star { color: var(--fair); padding: 0 4px; }
+.chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); }

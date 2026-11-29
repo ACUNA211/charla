@@ -27,7 +27,7 @@ const CATEGORY_LABEL: Record<Category, string> = {
 const MODE = 'conversation';
 const SKILL = 'interaction';
 
-export async function renderConversation(profile: Profile, difficulty: Difficulty, topic: string) {
+export async function renderConversation(profile: Profile, difficulty: Difficulty, topic: string, promptId?: string) {
   const settings = profile.settings;
   const locale = profile.target_lang;
   const turns: Turn[] = [];
@@ -93,7 +93,7 @@ export async function renderConversation(profile: Profile, difficulty: Difficult
   // ---------------------------------------------------------------- session row + context
   const { data: sessionRow, error } = await supabase
     .from('charla_sessions')
-    .insert({ mode: MODE, difficulty, prompt_text: topic })
+    .insert({ mode: MODE, difficulty, prompt_text: topic, prompt_id: promptId ?? null })
     .select('id')
     .single();
   if (error || !sessionRow) {
