@@ -184,3 +184,9 @@ mark.key.none { background: var(--vocabulary); }
 .tm-compare tbody th { text-align: left; font-weight: 400; color: var(--muted); }
 .tm-up { color: var(--good); }
 .tm-down { color: var(--poor); }
+/* fix-it drill */
+.drill .target { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.drill p { margin: 0; }
+.drill .feedback { display: grid; gap: 6px; }
+.drill .feedback .row { display: flex; gap: 8px; align-items: center; }
+.drill .miss { color: var(--fair); }
