@@ -75,3 +75,13 @@ npm run dev
 ```
 
 Open http://localhost:5173/charla/. Microphone access needs `localhost` or HTTPS.
+
+## Keep-alive
+
+`.github/workflows/keepalive.yml` reads the one-row `charla_keepalive` table every 3 days (and on demand from *Actions → Supabase keep-alive → Run workflow*) so the free Supabase project never pauses. That table holds no user data and is the only `charla_` table the anon role can read.
+
+One-time setup: repo *Settings → Secrets and variables → Actions → New repository secret*:
+
+| Secret | Value |
+|---|---|
+| `SUPABASE_PUBLISHABLE_KEY` | the project's publishable (anon) key, *Supabase → Project Settings → API Keys* (same value as in `src/config.ts`) |
