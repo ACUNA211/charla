@@ -1,0 +1,30 @@
+name: Supabase keep-alive
+
+# Free Supabase projects pause after a week without activity. One tiny read
+# every 3 days keeps the project awake even when nobody practises.
+on:
+  schedule:
+    - cron: '17 9 */3 * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://bmxpjzrlnqnecycxbmqh.supabase.co
+      SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Read charla_keepalive
+        run: |
+          if [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Repository secret SUPABASE_PUBLISHABLE_KEY is not set (see README, Keep-alive)."
+            exit 1
+          fi
+          body=$(curl -sS --fail-with-body --retry 3 --retry-delay 10 \
+            -H "apikey: $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/charla_keepalive?select=id&limit=1")
+          echo "Response: $body"
+          [ "$body" = '[{"id":1}]' ] || { echo "::error::Unexpected response"; exit 1; }
