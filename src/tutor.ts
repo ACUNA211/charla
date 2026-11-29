@@ -40,6 +40,7 @@ export function tutorMessages(opts: {
   profile: Profile;
   difficulty: Difficulty;
   topic: string;
+  rule?: string;
   summary: string;
   turns: Turn[];
   wrapUp: boolean;
@@ -50,6 +51,7 @@ export function tutorMessages(opts: {
   const system = [
     `You are a friendly ${target} conversation partner for a ${native} speaker${level ? ` (level ${level})` : ''}.`,
     `Scenario: ${opts.topic}`,
+    opts.rule ?? '',
     `Speak only ${target}. Reply in at most 2 short sentences, then 1 open question. Max ${maxWords(level)} words per sentence.`,
     'Never correct mistakes; another system does that. You may naturally reuse the correct form.',
     'If the learner seems confused, rephrase more simply. If their meaning is unclear, ask "Do you mean...?". Let them talk most. Stay in role.',
