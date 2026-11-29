@@ -12,6 +12,7 @@ import { renderFixIt } from './fixit';
 import { renderLevelCheck } from './levelcheck';
 import { loadPrompts, type Prompt } from '../prompts';
 import { renderPrompts } from './prompts';
+import { renderWeeklyTest } from './weeklyTest';
 
 const FALLBACK_TOPIC = 'Ask me about my day.';
 
@@ -84,6 +85,7 @@ export function renderHome(profile: Profile) {
       h('button.link', { type: 'button', onclick: () => renderTellMe(profile) }, 'Tell me about'),
       h('button.link', { type: 'button', onclick: () => void renderFixIt(profile) }, 'Fix-it drill'),
       h('button.link', { type: 'button', onclick: () => renderPrompts(profile) }, 'Prompts'),
+      h('button.link', { type: 'button', onclick: () => void renderWeeklyTest(profile) }, new Date().getDay() === 0 ? 'Weekly test (today)' : 'Weekly test'),
       h('button.link', { type: 'button', onclick: () => renderProfile(profile, profile.user_id, '') }, 'Settings'),
       h('button.link', { type: 'button', onclick: () => void renderLevelCheck(profile) }, Object.keys(profile.levels ?? {}).length ? 'Redo level check' : 'Level check'),
       h('button.link', { type: 'button', onclick: () => supabase.auth.signOut() }, 'Sign out'),

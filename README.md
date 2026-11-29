@@ -86,3 +86,6 @@ One-time setup: repo *Settings → Secrets and variables → Actions → New rep
 | Secret | Value |
 |---|---|
 | `SUPABASE_PUBLISHABLE_KEY` | the project's publishable (anon) key, *Supabase → Project Settings → API Keys* (same value as in `src/config.ts`) |
+## Weekly test
+
+On Sundays the home page links to a ~10-item test built from that week's mistakes and sessions (fix a sentence, fill the gap, answer out loud). One Groq call grades it; the 0-100 score goes to `charla_tests`, and missed mistakes become due again. `weeklyScores(userId)` in `src/weeklyTest.ts` returns the score history.
