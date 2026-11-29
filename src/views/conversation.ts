@@ -4,6 +4,7 @@ import { PRON_WORD_THRESHOLD, RECENT_TURNS, REPEAT_PASS_SCORE, SESSION_MS, SUMMA
 import { h, mount, toast } from '../dom';
 import { llm, parseJson } from '../llm';
 import { listen, scoreAgainst, speak, type Heard, type Listening, type PronResult, type Speaking } from '../speech';
+import { claimPlanSession } from '../plan';
 import { supabase, type Difficulty, type Profile } from '../supabase';
 import {
   DIFFICULTY,
@@ -47,7 +48,9 @@ export async function renderConversation(
   let speaking: Speaking | null = null;
   let listening: Listening | null = null;
   let busy = false;
-  const startedAt = Date.now();
+  // In a planned session (src/plan.ts) reuse its session row and clock, so the 15:00 wrap-up counts the warm-up.
+  const planned = claimPlanSession();
+  const startedAt = planned?.startedAt ?? Date.now();
 
   // ---------------------------------------------------------------- layout
   const log = h('main.log', { 'aria-live': 'polite' });
@@ -66,7 +69,7 @@ export async function renderConversation(
   });
   const muteBtn = h('button.icon', { type: 'button', onclick: toggleMute }, settings.mute ? '🔇' : '🔊');
   const explainBtn = h('button.chip', { type: 'button', onclick: toggleExplain }, explainLabel());
-  const endBtn = h('button.chip', { type: 'button', onclick: () => void end() }, 'End');
+  const endBtn = h('button.chip', { type: 'button', onclick: () => void end() }, planned ? 'End early' : 'End');
 
   const micBtn = h('button.mic', { type: 'button', onclick: () => void toggleMic(), 'aria-label': 'Tap to talk' }, '🎤');
   const live = h('p.live.muted');
@@ -99,14 +102,14 @@ export async function renderConversation(
     const s = Math.floor((Date.now() - startedAt) / 1000);
     timer.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     timer.classList.toggle('over', Date.now() - startedAt >= SESSION_MS);
+    if (planned && Date.now() - startedAt >= SESSION_MS) endBtn.textContent = 'Wrap up';
   }, 1000);
 
   // ---------------------------------------------------------------- session row + context
-  const { data: sessionRow, error } = await supabase
-    .from('charla_sessions')
-    .insert({ mode: MODE, difficulty, prompt_text: topic, prompt_id: promptId ?? null })
-    .select('id')
-    .single();
+  const row = { mode: MODE, difficulty, prompt_text: topic, prompt_id: promptId ?? null };
+  const { data: sessionRow, error } = planned
+    ? await supabase.from('charla_sessions').update(row).eq('id', planned.sessionId).select('id').single()
+    : await supabase.from('charla_sessions').insert(row).select('id').single();
   if (error || !sessionRow) {
     clearInterval(tick);
     toast(`Could not start a session: ${error?.message ?? 'unknown error'}`);

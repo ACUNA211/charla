@@ -32,10 +32,10 @@ const SUBJECTS = [
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, '0')}`;
 
 /** Entry point: pick a subject, then run the tellings. */
-export function renderTellMe(profile: Profile) {
+export function renderTellMe(profile: Profile, initialSubject?: string) {
   const difficulty: Difficulty = profile.settings.difficulty ?? 'normal';
   const subject = h('textarea', { rows: 2, placeholder: 'What will you talk about?' });
-  subject.value = SUBJECTS[new Date().getDate() % SUBJECTS.length];
+  subject.value = initialSubject ?? SUBJECTS[new Date().getDate() % SUBJECTS.length];
   mount(
     h('header.hero', h('h1', 'Tell me about'), h('p.muted', `Fluency practice in ${langName(profile.target_lang)}`)),
     h(

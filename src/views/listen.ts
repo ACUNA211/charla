@@ -34,9 +34,9 @@ const CATEGORY_LABEL: Record<Category, string> = {
 const VERDICT_LABEL: Record<Verdict, string> = { right: '✓ Right', partial: '◐ Partly right', wrong: '✗ Missed' };
 
 /** Entry screen: pick what the listening text is about. */
-export function renderListenAnswer(profile: Profile, difficulty: Difficulty) {
+export function renderListenAnswer(profile: Profile, difficulty: Difficulty, initialTopic?: string) {
   const topic = h('textarea', { rows: 2, placeholder: 'What should the story be about?' });
-  topic.value = LISTEN_TOPICS[Math.floor(Math.random() * LISTEN_TOPICS.length)];
+  topic.value = initialTopic ?? LISTEN_TOPICS[Math.floor(Math.random() * LISTEN_TOPICS.length)];
   const { words, questions } = sizeFor(listeningLevel(profile), difficulty);
   mount(
     h('header.hero', h('h1', 'Listen & answer'), h('p.muted', `About ${words} words · ${questions} questions · ${difficulty}`)),
