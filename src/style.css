@@ -136,3 +136,17 @@ mark.pronunciation { background: var(--pronunciation); }
 details.situation { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
 details.situation summary { font-weight: 600; cursor: pointer; }
 details.situation p { white-space: pre-wrap; max-height: 40vh; overflow-y: auto; margin: 8px 0 0; }
+/* Progress page (#14) */
+.stats { display: flex; gap: 12px; justify-content: space-around; text-align: center; }
+.stat { display: flex; flex-direction: column; }
+.stat strong { font-size: 1.8rem; }
+.levels, .sessions { list-style: none; padding: 0; margin: 0; }
+.levels li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sessions li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sessions li p { margin: 2px 0 0; }
+.weak-area + .weak-area { margin-top: 12px; }
+.weak-area p { margin: 0 0 4px; }
+.trend { display: flex; align-items: flex-end; gap: 6px; height: 140px; overflow-x: auto; }
+.trend-col { flex: 1 0 28px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
+.trend-track { flex: 1; width: 70%; display: flex; align-items: flex-end; }
+.trend-bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; }

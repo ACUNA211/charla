@@ -4,6 +4,7 @@ import { supabase, type Difficulty, type Profile } from '../supabase';
 import { renderProfile } from './profile';
 import { renderConversation } from './conversation';
 import { renderExplain } from './explain';
+import { renderProgress } from './progress';
 
 // Starter prompts until the prompts library lands. They are instructions to the
 // tutor, so the tutor can follow them in any target language.
@@ -66,6 +67,7 @@ export function renderHome(profile: Profile) {
     h(
       'nav.footer',
       h('button.link', { type: 'button', onclick: () => renderExplain(profile, difficulty) }, 'Explain it'),
+      h('button.link', { type: 'button', onclick: () => renderProgress(profile) }, 'Progress'),
       h('button.link', { type: 'button', onclick: () => renderProfile(profile, profile.user_id, '') }, 'Settings'),
       h('button.link', { type: 'button', onclick: () => supabase.auth.signOut() }, 'Sign out'),
     ),
