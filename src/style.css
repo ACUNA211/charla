@@ -190,3 +190,9 @@ mark.key.none { background: var(--vocabulary); }
 .drill .feedback { display: grid; gap: 6px; }
 .drill .feedback .row { display: flex; gap: 8px; align-items: center; }
 .drill .miss { color: var(--fair); }
+/* level check results */
+.levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.levels li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; }
+.levels .cefr { font-size: 1.1rem; }
+.levels .meter { grid-column: 1 / -1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.levels .meter i { display: block; height: 100%; background: var(--accent); }

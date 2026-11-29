@@ -9,6 +9,7 @@ import { renderRepeat } from './repeat';
 import { renderListenAnswer } from './listen';
 import { renderTellMe } from './tellme';
 import { renderFixIt } from './fixit';
+import { renderLevelCheck } from './levelcheck';
 
 // Starter prompts until the prompts library lands. They are instructions to the
 // tutor, so the tutor can follow them in any target language.
@@ -77,6 +78,7 @@ export function renderHome(profile: Profile) {
       h('button.link', { type: 'button', onclick: () => renderTellMe(profile) }, 'Tell me about'),
       h('button.link', { type: 'button', onclick: () => void renderFixIt(profile) }, 'Fix-it drill'),
       h('button.link', { type: 'button', onclick: () => renderProfile(profile, profile.user_id, '') }, 'Settings'),
+      h('button.link', { type: 'button', onclick: () => void renderLevelCheck(profile) }, Object.keys(profile.levels ?? {}).length ? 'Redo level check' : 'Level check'),
       h('button.link', { type: 'button', onclick: () => supabase.auth.signOut() }, 'Sign out'),
     ),
   );
