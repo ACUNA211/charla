@@ -52,6 +52,7 @@ To let Sergio read the learner's progress, the learner's account adds a viewer (
 ```sql
 insert into charla_viewers (owner_id, viewer_id) values ('<learner uuid>', '<sergio uuid>');
 ```
+Sergio then opens **Progress** on the home screen and picks the learner from the list (read-only).
 
 ### 5. GitHub Pages
 Repo *Settings → Pages → Source*: **GitHub Actions**. The workflow then deploys every push to `main`.
