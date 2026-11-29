@@ -9,7 +9,7 @@ const sdk = () => (sdkPromise ??= import('microsoft-cognitiveservices-speech-sdk
 
 let cached: { token: string; region: string; at: number } | null = null;
 
-async function speechConfig(locale: string) {
+export async function speechConfig(locale: string) {
   const s = await sdk();
   if (!cached || Date.now() - cached.at > 9 * 60 * 1000) {
     const res = await callFunction('azure-token', {});
