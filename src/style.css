@@ -128,3 +128,17 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+
+/* tell me about */
+.tm-subject { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-stage { margin-top: 12px; justify-items: center; text-align: center; }
+.tm-clock { font-size: 3.2rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.tm-clock.tm-low { color: var(--poor); }
+.tm-round { display: grid; gap: 8px; }
+.tm-round .bubble.learner { max-width: 100%; }
+.tm-compare { overflow-x: auto; }
+.tm-compare table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.tm-compare th, .tm-compare td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.tm-compare tbody th { text-align: left; font-weight: 400; color: var(--muted); }
+.tm-up { color: var(--good); }
+.tm-down { color: var(--poor); }
