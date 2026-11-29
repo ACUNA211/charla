@@ -30,13 +30,15 @@ export interface ModeOptions {
   skill: string;
   intro?: Node;
   promptId?: string;
+  /** Extra line for the tutor's system prompt (e.g. role-play instructions). */
+  rule?: string;
 }
 
 export async function renderConversation(
   profile: Profile,
   difficulty: Difficulty,
   topic: string,
-  { mode: MODE, skill: SKILL, intro, promptId }: ModeOptions = { mode: 'conversation', skill: 'interaction' },
+  { mode: MODE, skill: SKILL, intro, promptId, rule }: ModeOptions = { mode: 'conversation', skill: 'interaction' },
 ) {
   const settings = profile.settings;
   const locale = profile.target_lang;
@@ -189,7 +191,7 @@ export async function renderConversation(
   async function fetchTutorReply(): Promise<string> {
     const wrapUp = !wrapUpSent && Date.now() - startedAt >= SESSION_MS;
     if (wrapUp) wrapUpSent = true;
-    return llm('chat', tutorMessages({ profile, difficulty, topic, summary, turns: turns.slice(summarisedUpTo), wrapUp }));
+    return llm('chat', tutorMessages({ profile, difficulty, topic, rule, summary, turns: turns.slice(summarisedUpTo), wrapUp }));
   }
 
   async function tutorTurn(pending?: Promise<string>) {

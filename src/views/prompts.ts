@@ -15,6 +15,7 @@ import {
 import type { Profile } from '../supabase';
 import { renderConversation } from './conversation';
 import { renderHome } from './home';
+import { renderRolePlay } from './roleplay';
 
 export async function renderPrompts(profile: Profile) {
   let prompts: Prompt[] = [];
@@ -91,7 +92,14 @@ export async function renderPrompts(profile: Profile) {
         'div.prompt-buttons',
         h(
           'button.primary',
-          { type: 'button', onclick: () => renderConversation(profile, profile.settings.difficulty ?? 'normal', p.body, { mode: 'conversation', skill: 'interaction', promptId: p.id }) },
+          {
+            type: 'button',
+            onclick: () => {
+              const difficulty = profile.settings.difficulty ?? 'normal';
+              if (p.mode === 'role_play') return renderRolePlay(profile, difficulty, p);
+              return renderConversation(profile, difficulty, p.body, { mode: 'conversation', skill: 'interaction', promptId: p.id });
+            },
+          },
           'Start',
         ),
         h('button.link', { type: 'button', onclick: () => openEditor(p) }, 'Edit'),
