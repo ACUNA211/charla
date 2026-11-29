@@ -150,3 +150,11 @@ details.situation p { white-space: pre-wrap; max-height: 40vh; overflow-y: auto;
 .trend-col { flex: 1 0 28px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; }
 .trend-track { flex: 1; width: 70%; display: flex; align-items: flex-end; }
 .trend-bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; }
+/* Repeat after me */
+.rpt .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rpt-target { font-size: 1.35rem; font-weight: 600; margin: 0; }
+.rpt-result p { margin: 4px 0; }
+.rpt-words { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; }
+.rpt-word { display: inline-grid; justify-items: center; font-weight: 600; }
+.rpt-word.omitted { text-decoration: line-through; opacity: 0.7; }
+.rpt-phones { display: flex; gap: 2px; font-size: 0.75rem; font-weight: 400; }
