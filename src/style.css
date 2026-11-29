@@ -128,3 +128,17 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+
+/* listen & answer */
+.listen .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.listen .answer { display: grid; gap: 4px; }
+.verdict { font-weight: 700; }
+.verdict.right { color: var(--good); }
+.verdict.partial { color: var(--fair); }
+.verdict.wrong { color: var(--poor); }
+.reveal { display: grid; gap: 8px; }
+.reveal .story { line-height: 1.6; }
+mark.key.right { background: color-mix(in srgb, var(--good) 30%, transparent); }
+mark.key.partial { background: color-mix(in srgb, var(--fair) 30%, transparent); }
+mark.key.wrong { background: color-mix(in srgb, var(--poor) 30%, transparent); }
+mark.key.none { background: var(--vocabulary); }
