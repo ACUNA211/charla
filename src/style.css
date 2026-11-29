@@ -128,3 +128,10 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+
+/* fix-it drill */
+.drill .target { font-size: 1.15rem; font-weight: 600; margin: 0; }
+.drill p { margin: 0; }
+.drill .feedback { display: grid; gap: 6px; }
+.drill .feedback .row { display: flex; gap: 8px; align-items: center; }
+.drill .miss { color: var(--fair); }
