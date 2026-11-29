@@ -29,13 +29,14 @@ export interface ModeOptions {
   mode: string;
   skill: string;
   intro?: Node;
+  promptId?: string;
 }
 
 export async function renderConversation(
   profile: Profile,
   difficulty: Difficulty,
   topic: string,
-  { mode: MODE, skill: SKILL, intro }: ModeOptions = { mode: 'conversation', skill: 'interaction' },
+  { mode: MODE, skill: SKILL, intro, promptId }: ModeOptions = { mode: 'conversation', skill: 'interaction' },
 ) {
   const settings = profile.settings;
   const locale = profile.target_lang;
@@ -103,7 +104,7 @@ export async function renderConversation(
   // ---------------------------------------------------------------- session row + context
   const { data: sessionRow, error } = await supabase
     .from('charla_sessions')
-    .insert({ mode: MODE, difficulty, prompt_text: topic })
+    .insert({ mode: MODE, difficulty, prompt_text: topic, prompt_id: promptId ?? null })
     .select('id')
     .single();
   if (error || !sessionRow) {
