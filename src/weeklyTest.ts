@@ -5,6 +5,7 @@
 import { shortLangName } from './lang';
 import { llm, parseJson, type ChatMsg } from './llm';
 import { supabase, type Profile } from './supabase';
+import { maybeReestimateFromTests } from './levels';
 
 export type ItemKind = 'fix' | 'vocab' | 'answer';
 
@@ -347,6 +348,6 @@ export async function saveTest(profile: Profile, items: TestItem[]): Promise<num
     .from('charla_tests')
     .upsert({ user_id: profile.user_id, week_start: weekStart(), items: stored, score }, { onConflict: 'user_id,week_start' });
   if (error) throw error;
-  // TODO(merge): call maybeReestimateFromTests(profile) from src/levels.ts (level check, #5) here.
+  void maybeReestimateFromTests(profile).catch(() => undefined);
   return score;
 }
