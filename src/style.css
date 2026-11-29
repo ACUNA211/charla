@@ -128,3 +128,11 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+
+/* Explain it (#10) */
+.chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.card .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.card .row > button:not(.primary) { background: var(--card); border: 1px solid var(--line); color: var(--text); padding: 10px 14px; }
+details.situation { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-top: 12px; }
+details.situation summary { font-weight: 600; cursor: pointer; }
+details.situation p { white-space: pre-wrap; max-height: 40vh; overflow-y: auto; margin: 8px 0 0; }

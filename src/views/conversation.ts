@@ -24,10 +24,19 @@ const CATEGORY_LABEL: Record<Category, string> = {
   native_word: 'Native-language word',
   pronunciation: 'Pronunciation',
 };
-const MODE = 'conversation';
-const SKILL = 'interaction';
+/** Lets other modes reuse this loop: saved mode/skill, plus an optional card pinned above the log. */
+export interface ModeOptions {
+  mode: string;
+  skill: string;
+  intro?: Node;
+}
 
-export async function renderConversation(profile: Profile, difficulty: Difficulty, topic: string) {
+export async function renderConversation(
+  profile: Profile,
+  difficulty: Difficulty,
+  topic: string,
+  { mode: MODE, skill: SKILL, intro }: ModeOptions = { mode: 'conversation', skill: 'interaction' },
+) {
   const settings = profile.settings;
   const locale = profile.target_lang;
   const turns: Turn[] = [];
@@ -80,6 +89,7 @@ export async function renderConversation(profile: Profile, difficulty: Difficult
 
   mount(
     h('header.bar', timer, h('label.speed', '🐢', speed, '🐇'), muteBtn, explainBtn, endBtn),
+    ...(intro ? [intro] : []),
     log,
     h('footer.dock', live, composer),
   );
