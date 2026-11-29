@@ -75,3 +75,7 @@ npm run dev
 ```
 
 Open http://localhost:5173/charla/. Microphone access needs `localhost` or HTTPS.
+
+## Weekly test
+
+On Sundays the home page links to a ~10-item test built from that week's mistakes and sessions (fix a sentence, fill the gap, answer out loud). One Groq call grades it; the 0-100 score goes to `charla_tests`, and missed mistakes become due again. `weeklyScores(userId)` in `src/weeklyTest.ts` returns the score history.

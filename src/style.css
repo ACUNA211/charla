@@ -128,3 +128,13 @@ mark.pronunciation { background: var(--pronunciation); }
   max-width: calc(100% - 32px); font-size: 0.95rem; box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
 }
 .toast { top: auto; bottom: 120px; }
+/* weekly test (#13) */
+.test-prompt { font-size: 1.15rem; font-weight: 600; margin: 0; flex: 1; }
+.test-results { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.test-results li { border-left: 3px solid var(--line); padding-left: 10px; }
+.test-results li.ok { border-color: var(--good); }
+.test-results li.miss { border-color: var(--poor); }
+.trend { display: flex; align-items: flex-end; gap: 6px; height: 140px; }
+.trend-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px; }
+.trend-bar { width: 100%; max-width: 32px; background: var(--accent); border-radius: 4px 4px 0 0; }
+.card > .row { display: flex; gap: 8px; align-items: center; }
