@@ -171,3 +171,16 @@ mark.key.right { background: color-mix(in srgb, var(--good) 30%, transparent); }
 mark.key.partial { background: color-mix(in srgb, var(--fair) 30%, transparent); }
 mark.key.wrong { background: color-mix(in srgb, var(--poor) 30%, transparent); }
 mark.key.none { background: var(--vocabulary); }
+/* tell me about */
+.tm-subject { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-stage { margin-top: 12px; justify-items: center; text-align: center; }
+.tm-clock { font-size: 3.2rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.tm-clock.tm-low { color: var(--poor); }
+.tm-round { display: grid; gap: 8px; }
+.tm-round .bubble.learner { max-width: 100%; }
+.tm-compare { overflow-x: auto; }
+.tm-compare table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.tm-compare th, .tm-compare td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.tm-compare tbody th { text-align: left; font-weight: 400; color: var(--muted); }
+.tm-up { color: var(--good); }
+.tm-down { color: var(--poor); }

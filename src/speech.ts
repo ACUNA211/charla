@@ -113,7 +113,7 @@ function detailOf(json: string | undefined): Detail | null {
 }
 
 /** Average several recognised segments into one result, weighted by word count. */
-function combine(details: Detail[]): PronResult | null {
+export function combine(details: Detail[]): PronResult | null {
   const scored = details.filter((d) => d.PronunciationAssessment);
   if (!scored.length) return null;
   const words: WordScore[] = scored.flatMap((d) =>
