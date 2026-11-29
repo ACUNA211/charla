@@ -5,6 +5,8 @@ import { loadProfile, supabase } from './supabase';
 import { renderLogin } from './views/login';
 import { renderProfile } from './views/profile';
 import { renderHome } from './views/home';
+import { renderLevelOffer, shouldOfferLevelCheck } from './views/levelcheck';
+import { maybeReestimateFromTests } from './levels';
 
 setRateLimitListener(showBreather);
 
@@ -15,6 +17,8 @@ export async function route() {
   try {
     const profile = await loadProfile(user.id);
     if (!profile) return renderProfile(null, user.id, user.email ?? '');
+    if (shouldOfferLevelCheck(profile)) return renderLevelOffer(profile);
+    void maybeReestimateFromTests(profile).catch(() => {});
     renderHome(profile);
   } catch (e) {
     toast(`Could not load your profile: ${(e as Error).message}`);
